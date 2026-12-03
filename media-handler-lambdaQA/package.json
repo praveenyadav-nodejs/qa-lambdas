@@ -1,0 +1,52 @@
+{
+  "name": "mediauploadlambda",
+  "version": "1.0.0",
+  "description": "Lambda function that stores images, PDFs, and audio and creates thumbnails",
+  "main": "dist/index.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild index.ts --bundle --platform=node --target=node26 --format=cjs --outfile=dist/index.js --external:sharp",
+    "package": "npm run typecheck && npm run build",
+    "test": "npm run typecheck"
+  },
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@aws-sdk/client-glacier": "^3.1184.0",
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "axios": "^0.27.2",
+    "chmod": "^0.2.1",
+    "deepai": "^1.0.21",
+    "gs": "https://github.com/sina-masnadi/node-gs/tarball/master",
+    "ncp": "^2.0.0",
+    "sharp": "^0.33.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.164",
+    "@types/ncp": "^2.0.8",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^8.17.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-plugin-import": "^2.26.0",
+    "eslint-plugin-jest": "^26.5.3",
+    "eslint-plugin-prettier": "^4.0.0",
+    "eslint-plugin-security": "^1.5.0",
+    "husky": "^8.0.1",
+    "jest": "^28.1.1",
+    "lint-staged": "^13.0.1",
+    "prettier": "2.7.1",
+    "typescript": "^5.9.3"
+  },
+  "lint-staged": {
+    "*.js": [
+      "eslint --cache --fix",
+      "git add",
+      "prettier --write"
+    ]
+  }
+}
